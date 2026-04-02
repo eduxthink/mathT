@@ -1737,25 +1737,23 @@ async function renderSelectedDayPlans(){
           ${(() => {
             const items = (prevHw||'').split('\n').map(x=>x.trim());
             const statuses = (plan.prev_homework_status||'').split(',');
-            return Array.from({length:3}, (_, idx) => {
-              const rowClass = idx===0 ? 'hw-first-row' : idx===2 ? 'hw-last-row' : 'hw-no-border';
-              return `
-          <tr class="${rowClass}">
-            ${idx===0 ? `<td class="dpc-row-lbl" rowspan="3" style="color:#C0392B;font-weight:800">지난과제</td>` : ''}
-            <td class="dpc-row-lbl">
-              <div style="display:flex;gap:8px;align-items:center" class="hw-row" data-hw-type="prev" data-hw-idx="${idx}">
+            return `
+          <tr>
+            <td class="dpc-row-lbl" colspan="2" style="color:#C0392B;font-weight:800">지난과제</td>
+            <td>${Array.from({length:3}, (_, idx) => `
+              <div style="display:flex;gap:8px;align-items:center;margin-bottom:2px" class="hw-row" data-hw-type="prev" data-hw-idx="${idx}">
                 <span style="min-width:20px;text-align:center;color:#666;font-weight:600">${idx+1}</span>
                 <input class="dpc-inp hw-inp" data-idx="${idx}" value="${esc(items[idx]||'')}" style="flex:1">
-              </div>
+              </div>`).join('')}
             </td>
-            <td class="dpc-row-status">
-              <div style="display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:nowrap">
+            <td class="dpc-row-status">${Array.from({length:3}, (_, idx) => `
+              <div style="display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:nowrap;margin-bottom:2px">
                 <label style="display:flex;gap:2px;align-items:center;font-size:12px;white-space:nowrap;cursor:pointer"><input type="radio" name="prev_hw_status_${uid}_${idx}" value="완료" ${statuses[idx]==='완료'?'checked':''}>완료</label>
                 <label style="display:flex;gap:2px;align-items:center;font-size:12px;white-space:nowrap;cursor:pointer"><input type="radio" name="prev_hw_status_${uid}_${idx}" value="일부" ${statuses[idx]==='일부'?'checked':''}>일부</label>
                 <label style="display:flex;gap:2px;align-items:center;font-size:12px;white-space:nowrap;cursor:pointer"><input type="radio" name="prev_hw_status_${uid}_${idx}" value="미실행" ${statuses[idx]==='미실행'?'checked':''}>X</label>
-              </div>
+              </div>`).join('')}
             </td>
-          </tr>`;}).join('');
+          </tr>`;
           })()}
           <tr>
             <td class="dpc-row-lbl" colspan="2"><span style="color:#1F4788;font-weight:800">■</span></td>
@@ -1785,31 +1783,27 @@ async function renderSelectedDayPlans(){
           ${(() => {
             const items = (todayHw||'').split('\n').map(x=>x.trim());
             const statuses = (plan.today_homework_status||'').split(',');
-            return Array.from({length:3}, (_, idx) => {
-              const rowClass = idx===0 ? 'hw-first-row' : idx===2 ? 'hw-last-row' : 'hw-no-border';
-              return `
-          <tr class="${rowClass}">
-            ${idx===0 ? `<td class="dpc-row-lbl" rowspan="3" style="color:#C0392B;font-weight:800">금일과제</td>` : ''}
-            <td class="dpc-row-lbl">
-              <div style="display:flex;gap:8px;align-items:center" class="hw-row" data-hw-type="today" data-hw-idx="${idx}">
+            return `
+          <tr>
+            <td class="dpc-row-lbl" colspan="2" style="color:#C0392B;font-weight:800">금일과제</td>
+            <td>${Array.from({length:3}, (_, idx) => `
+              <div style="display:flex;gap:8px;align-items:center;margin-bottom:2px" class="hw-row" data-hw-type="today" data-hw-idx="${idx}">
                 <span style="min-width:20px;text-align:center;color:#666;font-weight:600">${idx+1}</span>
                 <input class="dpc-inp hw-inp" data-idx="${idx}" value="${esc(items[idx]||'')}" style="flex:1">
-              </div>
+              </div>`).join('')}
             </td>
-            <td class="dpc-row-status">
-              <div style="display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:nowrap">
+            <td class="dpc-row-status">${Array.from({length:3}, (_, idx) => `
+              <div style="display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:nowrap;margin-bottom:2px">
                 <label style="display:flex;gap:2px;align-items:center;font-size:12px;white-space:nowrap;cursor:pointer"><input type="radio" name="today_hw_status_${uid}_${idx}" value="완료" ${statuses[idx]==='완료'?'checked':''}>완료</label>
                 <label style="display:flex;gap:2px;align-items:center;font-size:12px;white-space:nowrap;cursor:pointer"><input type="radio" name="today_hw_status_${uid}_${idx}" value="일부" ${statuses[idx]==='일부'?'checked':''}>일부</label>
                 <label style="display:flex;gap:2px;align-items:center;font-size:12px;white-space:nowrap;cursor:pointer"><input type="radio" name="today_hw_status_${uid}_${idx}" value="미실행" ${statuses[idx]==='미실행'?'checked':''}>X</label>
-              </div>
+              </div>`).join('')}
             </td>
-          </tr>`;}).join('');
+          </tr>`;
           })()}
           <tr style="border-bottom:1px solid #999">
-            <td class="dpc-row-lbl" style="border-bottom:1px solid #999">특이</td>
-            <td style="border-bottom:1px solid #999">사항</td>
-            <td style="border-bottom:1px solid #999"><input class="dpc-inp" data-field="special_notes" value="${esc(plan.special_notes||'')}"></td>
-            <td class="dpc-row-status" style="border-bottom:1px solid #999"></td>
+            <td class="dpc-row-lbl" colspan="2" style="border-bottom:1px solid #999">특이사항</td>
+            <td colspan="2" style="border-bottom:1px solid #999"><input class="dpc-inp" data-field="special_notes" value="${esc(plan.special_notes||'')}"></td>
           </tr>
         </tbody>
       </table>
